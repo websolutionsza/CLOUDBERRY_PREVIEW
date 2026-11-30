@@ -47,27 +47,30 @@
 
 <main id="main">
 
-<!-- ================= SECTION 1 — HERO ================= -->
+<!-- ================= SECTION 1 — HERO (tight, no 100vh stretch) ================= -->
 <section class="hero" id="home" aria-label="Cloudberry Clothing">
   <div class="hero__inner">
     <div class="hero__media" id="hero-media">
       <a class="hero__logo" href="#home" aria-label="Cloudberry Clothing — back to top">
         <span class="hero__video-wrap">
-          <video id="logo-video" class="hero__video" autoplay muted loop playsinline
+          <!-- No controls attribute. pointer-events:none via CSS. No player UI can ever appear. -->
+          <video id="logo-video" class="hero__video"
+                 autoplay muted loop playsinline webkit-playsinline
                  preload="auto" disablepictureinpicture
-                 controlslist="nodownload noplaybackrate" aria-hidden="true">
+                 controlslist="nodownload noplaybackrate noremoteplayback"
+                 aria-hidden="true">
             <source src="https://res.cloudinary.com/dr5bfsfez/video/upload/v1796052077/853437250_1796050555621827_qyypzs.mp4" type="video/mp4">
           </video>
         </span>
-        <!-- Shown ONLY if the video cannot play. Not a duplicate heading. -->
+        <!-- CSS-animated fallback: occupies the video's SLOT only when the video cannot play or autoplay is blocked. Never stacks below it, never a play button. -->
         <span class="hero__fallback" id="logo-fallback" hidden>CLOUDBERRY</span>
       </a>
     </div>
     <h1 class="hero__tagline">Wear your identity.</h1>
     <a class="btn btn--solid" href="#collection">Explore collection</a>
-  </div>
-  <div class="hero__scroll" aria-hidden="true">
-    <svg viewBox="0 0 24 24" class="icon"><polyline points="6 9 12 15 18 9"/></svg>
+    <div class="hero__scroll" aria-hidden="true">
+      <svg viewBox="0 0 24 24" class="icon"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
   </div>
 </section>
 

@@ -9,7 +9,6 @@
 <title>Cloudberry Clothing | Wear Your Identity</title>
 <meta name="description" content="Discover Cloudberry Clothing — a streetwear-inspired brand focused on individuality, self-expression and everyday style.">
 
-<!-- Open Graph (black tee image = strong preview when the link is shared on WhatsApp) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cloudberry Clothing | Wear Your Identity">
 <meta property="og:description" content="Discover Cloudberry Clothing — a streetwear-inspired brand focused on individuality, self-expression and everyday style.">
@@ -17,10 +16,8 @@
 <meta property="og:image:alt" content="Black Cloudberry t-shirt with the upright CB chest graphic">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- Favicon: neutral CB monogram (swap for brand-exported icon later) -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0B0B'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='%23F4F4F1' text-anchor='middle'%3ECB%3C/text%3E%3C/svg%3E">
 
-<!-- Typography -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900&display=swap" rel="stylesheet">
@@ -55,12 +52,15 @@
   <div class="hero__inner">
     <div class="hero__media" id="hero-media">
       <a class="hero__logo" href="#home" aria-label="Cloudberry Clothing — back to top">
-        <video id="logo-video" class="hero__video" autoplay muted loop playsinline
-               preload="auto" disablepictureinpicture controlslist="nodownload"
-               aria-label="Cloudberry animated liquid-chrome logo">
-          <source src="https://res.cloudinary.com/dr5bfsfez/video/upload/v1796052077/853437250_1796050555621827_qyypzs.mp4" type="video/mp4">
-        </video>
-        <span class="hero__fallback" id="logo-fallback" hidden>Cloudberry</span>
+        <span class="hero__video-wrap">
+          <video id="logo-video" class="hero__video" autoplay muted loop playsinline
+                 preload="auto" disablepictureinpicture
+                 controlslist="nodownload noplaybackrate" aria-hidden="true">
+            <source src="https://res.cloudinary.com/dr5bfsfez/video/upload/v1796052077/853437250_1796050555621827_qyypzs.mp4" type="video/mp4">
+          </video>
+        </span>
+        <!-- Shown ONLY if the video cannot play. Not a duplicate heading. -->
+        <span class="hero__fallback" id="logo-fallback" hidden>CLOUDBERRY</span>
       </a>
     </div>
     <h1 class="hero__tagline">Wear your identity.</h1>
@@ -110,7 +110,7 @@
           </figcaption>
         </figure>
 
-        <figure class="product" data-reveal style="--rd:.14s">
+        <figure class="product" data-reveal style="--rd:.12s">
           <div class="product__frame">
             <img src="https://raw.githubusercontent.com/websolutionsza/CLOUDBERRY_PREVIEW/refs/heads/main/IMG_2119.png"
                  alt="Cloudberry black t-shirt mockup with the upright CB chest graphic and Cloudberry wordmark beneath"
@@ -206,7 +206,6 @@
   </div>
 </footer>
 
-<!-- Floating WhatsApp shortcut + preview notice -->
 <a class="wa-float" href="https://wa.me/277381041048" target="_blank" rel="noopener" aria-label="Chat with Cloudberry on WhatsApp">
   <svg viewBox="0 0 24 24" class="icon icon--fill" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.246-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a11.624 11.624 0 0 1-7.956-3.108 11.702 11.702 0 0 1-3.108-7.956c0-2.06.803-3.996 2.26-5.453a7.66 7.66 0 0 1 5.452-2.26c2.06 0 3.996.803 5.453 2.26a7.66 7.66 0 0 1 2.26 5.452c0 2.061-.803 3.996-2.26 5.453a7.66 7.66 0 0 1-5.453 2.26m-.017-21.765A12.01 12.01 0 0 0 0 12.006a12.02 12.02 0 0 0 12.017 12.017c3.204 0 6.216-1.246 8.477-3.507a11.93 11.93 0 0 0 3.507-8.477 11.93 11.93 0 0 0-3.507-8.477A11.917 11.917 0 0 0 12.017.017z"/></svg>
 </a>

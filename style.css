@@ -1,6 +1,5 @@
 /* ============================================================
    CLOUDBERRY CLOTHING — polished preview
-   Tokens: spacing system, semantic colors, video treatment.
    ============================================================ */
 
 :root{
@@ -17,7 +16,7 @@
   --text-faint:    #83837D;
   --focus:         #F4F4F1;
 
-  /* Spacing scale (the single source of rhythm) */
+  /* Spacing scale */
   --sp-1: .5rem;
   --sp-2: 1rem;
   --sp-3: 1.5rem;
@@ -25,7 +24,7 @@
   --sp-5: 3rem;
   --section-pad: clamp(4rem, 8vw, 6.75rem);
 
-  /* Video treatment — lower --video-brightness if a grey cast persists */
+  /* Video treatment — lower if a grey cast persists (e.g. .88) */
   --video-brightness: .95;
 
   --font: "Archivo", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -37,7 +36,7 @@
 *,*::before,*::after{ box-sizing:border-box; }
 html{
   scroll-behavior:smooth;
-  scroll-padding-top:calc(var(--nav-h) + 10px); /* anchors land below fixed nav */
+  scroll-padding-top:calc(var(--nav-h) + 10px);
   -webkit-text-size-adjust:100%;
 }
 html,body{ overflow-x:clip; }
@@ -58,6 +57,10 @@ a{ color:inherit; }
 button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
 ::selection{ background:var(--text); color:var(--bg); }
 :focus-visible{ outline:2px solid var(--focus); outline-offset:3px; border-radius:2px; }
+
+/* FIX: author display rules were overriding the [hidden] attribute,
+   which leaked the fallback wordmark under the logo. This rule wins. */
+[hidden]{ display:none !important; }
 
 /* ---------- Utilities ---------- */
 .container{
@@ -185,60 +188,82 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
   color:var(--text-faint);
 }
 
-/* ---------- Hero: large, immersive, seamless ---------- */
+/* ============================================================
+   HERO — content-height (no 100vh stretch), logo hugs its
+   artwork exactly, slogan + CTA grouped above the fold.
+   ============================================================ */
 .hero{
   position:relative;
-  min-height:100vh; min-height:100svh;
   display:flex; align-items:center; justify-content:center;
-  padding:calc(var(--nav-h) + 1rem) .75rem 3.25rem;
+  padding:calc(var(--nav-h) + 1.25rem) 1rem 2.5rem;
   text-align:center;
   overflow:hidden;
 }
-.hero__inner{ display:flex; flex-direction:column; align-items:center; gap:1.1rem; }
-.hero__media{ will-change:transform; width:100%; }
+.hero__inner{ display:flex; flex-direction:column; align-items:center; gap:1rem; }
+.hero__media{ width:100%; will-change:transform; }
 
-/* Logo scales with the screen; aspect ratio corrected by JS; never stretched */
+/* Compact logo; exact bounding box comes from JS locking the
+   aspect ratio to the video's true dimensions (zero letterbox) */
 .hero__logo{
   display:block;
-  width:min(88vw, 400px);
+  width:min(70vw, 300px);
   margin-inline:auto;
   text-decoration:none;
 }
-@media (min-width:720px){ .hero__logo{ width:min(74vw, 700px); } }
-@media (min-width:1100px){ .hero__logo{ width:min(84vw, 960px); } } /* near edge-to-edge */
+@media (min-width:720px){ .hero__logo{ width:min(44vw, 460px); } }
+@media (min-width:1100px){ .hero__logo{ width:min(38vw, 540px); } }
 
 .hero__video-wrap{ position:relative; display:block; }
 
-/* The video itself: no background, no player UI, gentle brightness to kill grey cast */
 .hero__video{
-  width:100%; height:auto;
-  aspect-ratio:4/5;
-  object-fit:contain;           /* never crop, never stretch */
-  background:transparent;       /* no grey element box */
-  pointer-events:none;          /* clicks pass to the logo link; no tap-pause UI */
+  display:block;
+  width:100%;
+  height:auto;                 /* intrinsic ratio — no fixed 4/5, no letterbox */
+  background:transparent;      /* no grey element box */
+  pointer-events:none;         /* taps/hovers can never trigger media UI */
   filter:brightness(var(--video-brightness));
 }
+/* Kill every native player surface, all browsers, forever */
 .hero__video::-webkit-media-controls,
 .hero__video::-webkit-media-controls-enclosure,
-.hero__video::-webkit-media-controls-start-playback-button{ display:none !important; -webkit-appearance:none; }
+.hero__video::-webkit-media-controls-panel,
+.hero__video::-webkit-media-controls-overlay-play-button,
+.hero__video::-webkit-media-controls-start-playback-button,
+.hero__video::-webkit-media-controls-play-button,
+.hero__video::-webkit-media-controls-fullscreen-button,
+.hero__video::-webkit-media-controls-mute-button{
+  display:none !important;
+  opacity:0 !important;
+  -webkit-appearance:none;
+  appearance:none;
+}
 
-/* Radial feather: melts the video's edges into the page black.
-   This is what removes the visible "grey box" boundary. */
+/* Feather: melts any grey edge baked into the footage into the page black */
 .hero__video-wrap::after{
   content:"";
-  position:absolute; inset:-6%;
-  background:radial-gradient(ellipse 58% 54% at 50% 50%, transparent 52%, var(--bg) 97%);
+  position:absolute; inset:-4%;
+  background:radial-gradient(ellipse 62% 58% at 50% 50%, transparent 55%, var(--bg) 98%);
   pointer-events:none;
 }
 
-/* Fallback: ONLY rendered when the video cannot play (JS sets hidden=false).
-   Small and muted so it never reads as a duplicate brand heading. */
+/* CSS-animated wordmark fallback — swaps INTO the video's slot.
+   Only visible when the video cannot play or autoplay is blocked. */
 .hero__fallback{
   display:flex; align-items:center; justify-content:center;
-  width:100%; aspect-ratio:4/5;
-  font-size:clamp(1rem, 2.6vw, 1.5rem);
-  font-weight:700; letter-spacing:.32em; text-transform:uppercase;
-  color:var(--text-muted);
+  padding:.35rem 0;
+  font-size:clamp(1.15rem, 3.2vw, 1.7rem);
+  font-weight:900; font-stretch:115%;
+  letter-spacing:.3em; text-transform:uppercase;
+  color:var(--text);
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero__fallback{
+    background-image:linear-gradient(105deg,#909390,#F1F1EE 22%,#969B98 42%,#EFF1EF 62%,#8F9291 82%,#F1F1EE 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:transparent;
+    animation:chrome 10s ease-in-out infinite alternate;
+  }
 }
 
 .hero__tagline{
@@ -247,12 +272,9 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
   color:var(--text);
 }
 @media (max-width:719px){ .hero__tagline{ letter-spacing:.22em; } }
-.hero__inner > .btn{ margin-top:.25rem; }
 
-.hero__scroll{
-  position:absolute; left:50%; bottom:1rem; transform:translateX(-50%);
-  color:var(--text-faint);
-}
+/* Scroll cue now flows under the CTA — no overlap on short heroes */
+.hero__scroll{ color:var(--text-faint); margin-top:.25rem; }
 .hero__scroll svg{ width:1.1rem; height:1.1rem; animation:cue 2.2s ease-in-out infinite; }
 @keyframes cue{ 0%,100%{ transform:translateY(0); opacity:.85; } 50%{ transform:translateY(6px); opacity:.35; } }
 @media (max-height:560px){ .hero__scroll{ display:none; } }
